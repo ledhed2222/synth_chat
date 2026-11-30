@@ -23,10 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: erlef/setup-beam@v1
+      # Versions come from mise.toml. mise builds Erlang from source, so the
+      # first run takes a few minutes; later runs restore it from the cache.
+      - uses: jdx/mise-action@v5
         with:
-          elixir-version: '1.19'
-          otp-version: '28'
+          install_args: erlang elixir
 
       - name: Restore deps cache
         uses: actions/cache@v4
@@ -38,13 +39,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: _build
-          key: build-${{ hashFiles('mix.lock') }}
+          key: build-${{ hashFiles('mix.lock', 'mise.toml') }}
 
       - name: Restore PLT cache
         uses: actions/cache@v4
         with:
           path: priv/plts
-          key: plts-${{ hashFiles('mix.lock') }}
+          key: plts-${{ hashFiles('mix.lock', 'mise.toml') }}
 
       - run: mix deps.get
       - run: mix compile --warning-as-errors
