@@ -1,0 +1,5 @@
+# Matches .github/workflows/ci.yml.
+[tools]
+erlang = "28"
+elixir = "1.19-otp-28"
+elixir-ls = "latest"

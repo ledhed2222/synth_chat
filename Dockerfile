@@ -1,5 +1,5 @@
 # Stage 1: Build
-FROM elixir:1.18 AS build
+FROM elixir:1.19-otp-28 AS build
 
 RUN apt-get update && apt-get install -y build-essential git nodejs npm \
     && rm -rf /var/lib/apt/lists/*
@@ -27,7 +27,7 @@ RUN mix compile
 RUN mix release
 
 # Stage 2: Run
-FROM elixir:1.18
+FROM elixir:1.19-otp-28
 
 WORKDIR /app
 
